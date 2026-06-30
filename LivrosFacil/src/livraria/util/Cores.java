@@ -1,4 +1,4 @@
-package util;
+package livraria.util;
 
 public class Cores {
 

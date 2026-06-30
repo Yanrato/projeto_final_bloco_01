@@ -1,11 +1,13 @@
 package livraria.model;
 
+import livraria.util.Cores;
+
 public class Quadrinhos extends Produto {
 
 	private int edicao;
 
-	public Quadrinhos(int id, String nome, double preco, int estoque, String descricao, int edicao) {
-		super(id, nome, preco, estoque, descricao);
+	public Quadrinhos(int id, String nome, String descricao, double preco, int estoque,int tipo, int edicao) {
+		super(id, nome, descricao, preco, estoque, tipo);
 		this.edicao = edicao;
 
 	}
@@ -21,7 +23,8 @@ public class Quadrinhos extends Produto {
 	@Override
 	public void visualizar() {
 		super.visualizar();
-		System.out.printf("║ Edição: %d ║%n", this.edicao);
+		System.out.printf(Cores.TEXT_YELLOW_BOLD + "║ Edição: %d ║%n", this.edicao);
+		System.out.println("╠══════════════════════════════════════════════════════╣");
 
 	}
 

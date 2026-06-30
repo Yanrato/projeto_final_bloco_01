@@ -1,15 +1,17 @@
 package livraria.model;
 
+import livraria.util.Cores;
+
 public class LivroFisico extends Produto {
 
-	private Double peso;
+	private double peso;
 
-	public LivroFisico(int id, String nome, double preco, int estoque, String descricao, Double peso) {
-		super(id, nome, preco, estoque, descricao);
+	public LivroFisico(int id, String nome, String descricao, double preco, int estoque,int tipo, double peso) {
+		super(id, nome, descricao, preco, estoque, tipo);
 		this.peso = peso;
 	}
-
-	public Double getPeso() {
+ 
+	public double getPeso() {
 		return peso;
 	}
 
@@ -20,7 +22,8 @@ public class LivroFisico extends Produto {
 	@Override
 	public void visualizar() {
 		super.visualizar();
-		System.out.printf("║ Peso: %.2f ║%n", this.peso);
+		System.out.printf(Cores.TEXT_YELLOW_BOLD + "║ Peso: %.2f %n", this.peso);
+		System.out.println("╠══════════════════════════════════════════════════════╣");
 
 	}
 

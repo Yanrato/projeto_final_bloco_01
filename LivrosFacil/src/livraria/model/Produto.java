@@ -9,14 +9,16 @@ public abstract class Produto {
 	private double preco;
 	private int estoque;
 	private String descricao;
+	private int tipo;
 
-	public Produto(int id, String nome, double preco, int estoque, String descricao) {
+	public Produto(int id, String nome, String descricao, double preco, int estoque, int tipo) {
 
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
 		this.estoque = estoque;
 		this.descricao = descricao;
+		this.tipo = tipo;
 	}
 
 	public int getId() {
@@ -58,20 +60,42 @@ public abstract class Produto {
 	public void setDescricao(String descricao) {
 		this.descricao = descricao;
 	}
+	public int getTipo() {
+		return tipo;
+	}
+
+	public void setTipo(int tipo) {
+		this.tipo = tipo;
+	}
 
 	public void visualizar() {
+		
+String tipo = "";
+		
+		switch(this.tipo) {
+			case 1:
+				tipo = "Ebook";
+			break;
+			case 2: 
+				tipo = "Quadrinho";
+			break;
+			case 3: 
+				tipo = "Livro Fisico";
+			break;
+		}
+		
 		System.out.println(Cores.TEXT_YELLOW_BOLD);
 		System.out.println("╔══════════════════════════════════════════════════════╗");
 		System.out.println("║                                                      ║");
 		System.out.println("║                  DADOS DO LIVRO                      ║");
 		System.out.println("║                                                      ║");
 		System.out.println("╠══════════════════════════════════════════════════════╣");
-		System.out.printf("║ Nome: %s                                              ║%n", this.nome);
-		System.out.printf("║ Descrição: %s                                         ║%n", this.descricao);
-		System.out.printf("║ Preço: R$ %.2f                                        ║%n", this.preco);
-		System.out.printf("║ Quantidade em Estoque: %d                             ║%n", this.estoque);
-		System.out.printf("║ ID: %d                                                ║%n", this.id);
-		System.out.println("╠══════════════════════════════════════════════════════╣");
+		System.out.printf("║ Nome: %s                                              %n", this.nome);
+		System.out.printf("║ Descrição: %s                                         %n", this.descricao);
+		System.out.printf("║ Preço: R$ %.2f                                        %n", this.preco);
+		System.out.printf("║ Quantidade em Estoque: %d                             %n", this.estoque);
+		System.out.printf("║ ID: %d                                                %n", this.id);
+		System.out.printf("║ Tipo: %s                                              %n", tipo);
 		System.out.print(Cores.TEXT_RESET);
 	}
 

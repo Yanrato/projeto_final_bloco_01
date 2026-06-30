@@ -4,7 +4,7 @@ import livraria.model.Produto;
 
 public interface LivrariaRepository {
 	
-	public void listarTodas();
+	public void listarLivros();
 	public void cadastrar(Produto produto);
 	public void procurarPorId(int id);
 	public void atualizar(Produto produto );
